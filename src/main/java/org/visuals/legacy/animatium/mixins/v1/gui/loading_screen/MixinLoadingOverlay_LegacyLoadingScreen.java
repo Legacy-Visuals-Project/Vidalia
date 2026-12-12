@@ -17,19 +17,17 @@ package org.visuals.legacy.animatium.mixins.v1.gui.loading_screen;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.blaze3d.platform.NativeImage;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.renderpearl.api.textures.FilterMode;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.LoadingOverlay;
+import net.minecraft.client.renderer.texture.TextureContents;
 import net.minecraft.client.renderer.texture.TextureManager;
-import net.minecraft.client.renderer.texture.TextureResources;
+import net.minecraft.client.renderer.texture.VanillaTextureProvider2d;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ReloadInstance;
-import net.minecraft.server.packs.resources.ResourceProvider;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.ARGB;
+import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -41,7 +39,6 @@ import org.visuals.legacy.animatium.Animatium;
 import org.visuals.legacy.animatium.config.AnimatiumConfig;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.util.function.IntSupplier;
 
 @Mixin(LoadingOverlay.class)
@@ -55,12 +52,7 @@ public abstract class MixinLoadingOverlay_LegacyLoadingScreen {
 
     @Inject(method = "registerTextures", at = @At("TAIL"))
     private static void animatium$loadTextures(final TextureManager textureManager, final CallbackInfo ci) {
-        final ResourceProvider provider = Minecraft.getInstance().getResourceManager();
-        try (final InputStream resource = provider.open(animatium$MOJANG_LOGO); final NativeImage image = NativeImage.read(resource)) {
-            textureManager.register(animatium$MOJANG_LOGO, TextureResources.from2dImage(() -> "Legacy Mojang Logo", image, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST)));
-        } catch (final IOException exception) {
-            throw new RuntimeException(exception);
-        }
+        textureManager.registerProvider(animatium$MOJANG_LOGO, VanillaTextureProvider2d.INSTANCE);
     }
 
     @WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"))

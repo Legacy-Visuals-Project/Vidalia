@@ -25,7 +25,7 @@ import org.visuals.legacy.animatium.config.AnimatiumConfig;
 
 @Mixin(RecipeBookComponent.class)
 public abstract class MixinRecipeBookComponent_HideRecipeBookUI {
-    @WrapOperation(method = "isVisible", at = @At(value = "FIELD", target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;visible:Z", opcode = Opcodes.GETFIELD))
+    @WrapOperation(method = "init", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;isVisibleAccordingToBookData()Z"))
     private boolean animatium$hideRecipeBook(final RecipeBookComponent<?> instance, final Operation<Boolean> original) {
         if (Animatium.isEnabled() && AnimatiumConfig.instance().extras.hideRecipeBook) {
             return false;

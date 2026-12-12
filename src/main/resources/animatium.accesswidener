@@ -26,3 +26,4 @@ accessible method com/mojang/blaze3d/platform/Lighting updateBuffer (Lcom/mojang
 accessible method net/minecraft/client/gui/render/GuiRenderer invalidateItemAtlas ()V
 accessible class net/minecraft/client/gui/font/FontSet$SelectedGlyphs
 accessible field net/minecraft/client/gui/font/FontSet INVISIBLE_MISSING_GLYPH Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;
+accessible class net/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen$RecipeBookToggleButton

@@ -14,6 +14,7 @@
 
 package org.visuals.legacy.animatium.mixins.v1.gui.remove_recipe_book;
 
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -32,6 +33,11 @@ public abstract class MixinAbstractRecipeBookScreen_ToggleRecipeBookWidget {
         } else {
             return original.call(instance, guiEventListener);
         }
+    }
+
+    @WrapWithCondition(method = "initButton", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen$RecipeBookToggleButton;setTabOrderGroup(I)V"))
+    private boolean animatium$hideRecipeBook$buttonGroupOrder(final AbstractRecipeBookScreen.RecipeBookToggleButton instance, final int order) {
+        return !Animatium.isEnabled() || !AnimatiumConfig.instance().extras.hideRecipeBook;
     }
 
     @WrapOperation(method = "initButton", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractRecipeBookScreen;addWidget(Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;"))

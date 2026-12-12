@@ -59,7 +59,7 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
     @Shadow
     protected abstract void applyItemArmAttackTransform(final PoseStack poseStack, final HumanoidArm arm, final float attackValue);
 
-    @ModifyExpressionValue(method = {"renderOneHandedMap", "renderTwoHandedMap", "submitArmWithItem"}, at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isInvisible:Z", opcode = Opcodes.GETFIELD))
+    @ModifyExpressionValue(method = {"submitOneHandedMap", "submitTwoHandedMap", "submitArmWithItem"}, at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isInvisible:Z", opcode = Opcodes.GETFIELD))
     private boolean animatium$showArmWhileInvisible(final boolean original) {
         if (Animatium.isEnabled() && AnimatiumConfig.instance().extras.showArmWhileInvisible) {
             return false;
@@ -68,7 +68,7 @@ public abstract class MixinFirstPersonHandsAndItemsRenderer_FirstPersonItemPosit
         }
     }
 
-    @WrapWithCondition(method = "swingArm", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V"))
+    @WrapWithCondition(method = "swingArmWithItem", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;translate(FFF)V"))
     private boolean animatium$disableSwingTranslate(final PoseStack instance, final float x, final float y, final float z) {
         if (Animatium.isEnabled()) {
             return !AnimatiumConfig.instance().extras.disableSwingTranslate;
